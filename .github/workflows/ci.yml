@@ -36,7 +36,23 @@ jobs:
         run: docker run -d --name homelab-api-ci -p 127.0.0.1:8080:8080 homelab-api:ci
 
       - name: Verify API health
-        run: curl --retry 15 --retry-delay 1 --retry-connrefused --fail --silent --show-error http://127.0.0.1:8080/health
+        shell: bash
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8080/health; then
+              echo
+              echo "API health check passed!"
+              exit 0
+            fi
+
+            echo "API not ready (attempt $attempt/30). Retrying..."
+            sleep 2
+          done
+
+          echo "API health check failed."
+          docker ps -a --filter name=homelab-api-ci
+          docker logs homelab-api-ci
+          exit 1
 
       - name: Clean up container
         if: always()

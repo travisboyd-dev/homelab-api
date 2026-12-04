@@ -1,9 +1,6 @@
 services:
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: homelab-api:0.1
+    image: ghcr.io/travisboyd-dev/homelab-api:latest
     ports:
       - "127.0.0.1:8080:8080"
     environment:

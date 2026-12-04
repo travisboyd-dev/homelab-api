@@ -27,6 +27,13 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 });
 
+app.MapGet("/version", () =>
+    Results.Ok(new
+    {
+        service = "Homelab.Api",
+        version = "1.1.0"
+    }));
+
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
